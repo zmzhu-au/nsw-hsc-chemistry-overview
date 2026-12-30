@@ -1,0 +1,682 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>NSW HSC Chemistry 化学教纲总览 · Year 11–12</title>
+<style>
+  :root{
+    --bg:#f3f6f4; --surface:#ffffff; --surface2:#eaf1ec; --ink:#16241c; --muted:#55665c; --zh:#72857a;
+    --line:#d3ded6; --navy:#0d3b2e; --accent:#0e7c5b;
+    --y11:#0e7c86; --y11-bg:#e0f1f2;
+    --y12:#6d3fa0; --y12-bg:#efe8f8;
+    --ws:#b85c0e; --ws-bg:#fbeede;
+    --warn:#8a5a00; --warn-bg:#fff3d6;
+    --grid:rgba(14,124,91,.07);
+    --shadow:0 1px 3px rgba(13,59,46,.08),0 6px 20px rgba(13,59,46,.06);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0c1410; --surface:#14201a; --surface2:#1a2a21; --ink:#e6f0ea; --muted:#a2b5aa; --zh:#7e9184;
+      --line:#2a3d32; --navy:#bfe6d4; --accent:#4cc79b;
+      --y11:#4cc3cd; --y11-bg:#12333a;
+      --y12:#c4a3ec; --y12-bg:#2c2145;
+      --ws:#f0a35e; --ws-bg:#3a2712;
+      --warn:#f2c14e; --warn-bg:#38300f;
+      --grid:rgba(76,199,155,.08);
+      --shadow:none;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  body{
+    margin:0; color:var(--ink); background:var(--bg);
+    font-family:"Helvetica Neue",Helvetica,Arial,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+    font-size:16px; line-height:1.6;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  .wrap{max-width:1120px;margin:0 auto;padding:0 18px 64px}
+  a{color:var(--accent)}
+  h1,h2,h3{line-height:1.3;margin:0}
+  /* English primary; Chinese second, smaller and lighter */
+  .zh{color:var(--zh);font-size:.86em;font-weight:400}
+  .zh-line{display:block;color:var(--zh);font-size:.82em;line-height:1.55;margin-top:2px;font-weight:400}
+  code,.code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.86em;white-space:nowrap;font-weight:700}
+  /* Explanatory text in the article: normal weight; headings and topic names stay bold */
+  p strong,li strong,td strong{font-weight:400}
+
+  .hero{
+    margin:0 -18px; padding:34px 18px 26px;
+    background:
+      linear-gradient(var(--grid) 1px,transparent 1px),
+      linear-gradient(90deg,var(--grid) 1px,transparent 1px),
+      var(--surface);
+    background-size:26px 26px,26px 26px,auto;
+    border-bottom:1px solid var(--line);
+  }
+  .hero-inner{max-width:1084px;margin:0 auto}
+  .kicker{font-size:.82rem;letter-spacing:.12em;color:var(--accent);font-weight:800;margin:0 0 10px;text-transform:uppercase}
+  .hero h1{font-size:clamp(1.6rem,4.6vw,2.45rem);font-weight:800;color:var(--navy);max-width:26em}
+  .hero h1 .zh{display:block;font-size:.44em;margin-top:8px;line-height:1.4}
+  .hero .lede{margin:14px 0 0;max-width:52em;color:var(--muted);font-size:1.02rem}
+  .hero .lede strong{color:var(--ink)}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:22px}
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:var(--shadow)}
+  .stat .n{font-size:1.7rem;font-weight:800;color:var(--navy);line-height:1.15;font-variant-numeric:tabular-nums}
+  .stat .n small{font-size:.95rem;font-weight:700;color:var(--muted)}
+  .stat .t{font-size:.87rem;font-weight:700;margin-top:2px}
+  .stat .t .zh{display:block;font-size:.84em;font-weight:400}
+  @media (max-width:680px){ .stats{grid-template-columns:repeat(2,1fr)} }
+
+  nav.toc{position:sticky;top:0;z-index:20;background:var(--bg);padding:10px 0;margin:0 -2px}
+  nav.toc .row{display:flex;flex-wrap:wrap;gap:8px}
+  nav.toc a{
+    display:inline-flex;align-items:center;min-height:38px;padding:6px 14px;border-radius:999px;
+    border:1px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none;font-size:.9rem;font-weight:700;
+  }
+  nav.toc a:hover{border-color:var(--accent);color:var(--accent)}
+
+  section{margin-top:44px;scroll-margin-top:64px}
+  section > h2{font-size:1.45rem;font-weight:800;color:var(--navy)}
+  section > h2 .zh{font-size:.62em;margin-left:8px}
+  section > .sub{color:var(--muted);margin:8px 0 0;max-width:56em}
+  section > .sub strong{color:var(--ink)}
+  section > h3.subhead{margin-top:30px;font-size:1.18rem;font-weight:800;color:var(--navy)}
+  section > h3.subhead .zh{font-size:.7em;margin-left:8px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow)}
+  .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+  @media (max-width:860px){ .grid2,.grid3{grid-template-columns:1fr} }
+  .card h3{font-size:1.08rem;font-weight:800;color:var(--navy)}
+  .card h3 .zh{display:block;font-size:.76em;margin-top:2px}
+  .card p{margin:8px 0 0;color:var(--muted);font-size:.95rem}
+  .card p strong{color:var(--ink)}
+  .card ul{margin:8px 0 0;padding-left:1.2em;color:var(--muted);font-size:.95rem}
+  .card li{margin:4px 0}
+  .card li strong{color:var(--ink)}
+
+  .callout{margin-top:16px;background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .callout p{margin:0;color:var(--muted);font-size:.96rem}
+  .callout p + p{margin-top:8px}
+  .callout strong{color:var(--ink)}
+  .warnbox{margin-top:16px;background:var(--warn-bg);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .warnbox p{margin:0;font-size:.95rem}
+  .warnbox p + p{margin-top:8px}
+
+  .tblwrap{margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+  table{width:100%;border-collapse:collapse;font-size:.95rem}
+  th,td{text-align:left;padding:11px 14px;vertical-align:top;border-top:1px solid var(--line)}
+  thead th{border-top:none;background:var(--surface2);font-weight:800;color:var(--navy)}
+  th .zh,td .zh-line{font-weight:400}
+  td strong{font-weight:400}
+  tr.hl td{background:var(--y11-bg)}
+  @media (max-width:680px){
+    table,thead,tbody,tr,th,td{display:block}
+    thead{display:none}
+    tr{border-top:1px solid var(--line);padding:6px 0}
+    tr:first-child{border-top:none}
+    td{border-top:none;padding:5px 14px}
+    td::before{content:attr(data-th);display:block;font-size:.78rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:1px}
+    td:empty{display:none}
+  }
+
+  .tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.8rem;font-weight:800;vertical-align:middle}
+  .tag.y11{background:var(--y11-bg);color:var(--y11)}
+  .tag.y12{background:var(--y12-bg);color:var(--y12)}
+  .tag.ws{background:var(--ws-bg);color:var(--ws)}
+
+  /* module cards */
+  .module{margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+  .module > header{padding:16px 18px 12px;border-top:5px solid var(--line)}
+  .module.y11 > header{border-top-color:var(--y11)}
+  .module.y12 > header{border-top-color:var(--y12)}
+  .module h3{font-size:1.2rem;font-weight:800;color:var(--navy)}
+  .module h3 .zh{font-size:.68em;margin-left:8px}
+  .module .focus{margin:8px 0 0;color:var(--muted);font-size:.96rem;max-width:58em}
+  .module .focus strong{color:var(--ink)}
+  .module .body{padding:0 18px 18px}
+  .topics{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  @media (max-width:860px){ .topics{grid-template-columns:1fr} }
+  .topics li{background:var(--surface2);border-radius:10px;padding:11px 13px;font-size:.94rem}
+  .topics .tname{font-weight:800;color:var(--navy)}
+  .topics .tname .zh{font-weight:400;font-size:.84em;margin-left:6px}
+  .topics .q{display:block;margin-top:3px;color:var(--muted);font-style:italic}
+  .topics .q .zh{font-style:normal}
+  .keypoints{margin:16px 0 0;padding-left:1.4em}
+  .keypoints li{margin:9px 0;color:var(--muted);font-size:.96rem}
+  .keypoints li > strong{color:var(--ink);font-weight:400}
+  .keypoints .zh-line{margin-top:1px}
+
+  /* pathway strip */
+  .pathway{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:stretch;margin-top:16px}
+  .pathway .arrow{display:flex;align-items:center;color:var(--accent);font-size:1.3rem;font-weight:800}
+  .pathway .stage-card h3{font-size:1.05rem}
+  .pathway .stage-card p{margin:8px 0 0;color:var(--muted);font-size:.93rem}
+  .pathway .stage-card p strong{color:var(--ink)}
+  @media (max-width:860px){
+    .pathway{grid-template-columns:1fr}
+    .pathway .arrow{justify-content:center;transform:rotate(90deg);padding:2px 0}
+  }
+
+  /* outcomes filter */
+  .controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px}
+  .chip{
+    min-height:38px;padding:6px 16px;border-radius:999px;border:1px solid var(--line);
+    background:var(--surface);color:var(--ink);font:inherit;font-size:.9rem;font-weight:700;cursor:pointer;
+  }
+  .chip[aria-pressed="true"]{background:var(--navy);color:var(--bg);border-color:var(--navy)}
+  .searchbox{flex:1 1 220px;min-height:38px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);
+    background:var(--surface);color:var(--ink);font:inherit;font-size:.95rem}
+  .countline{color:var(--muted);font-size:.9rem;margin:10px 0 0}
+  tr[hidden]{display:none}
+
+  /* back to top */
+  .to-top{
+    position:fixed;right:18px;z-index:30;
+    bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 16px;
+    border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--navy);
+    font:inherit;font-size:.92rem;font-weight:800;cursor:pointer;box-shadow:var(--shadow);
+    opacity:0;visibility:hidden;transform:translateY(8px);
+    transition:opacity .25s ease,transform .25s ease,visibility .25s;
+  }
+  .to-top[hidden]{display:none}
+  .to-top.show{opacity:1;visibility:visible;transform:none}
+  .to-top:hover{border-color:var(--accent);color:var(--accent)}
+  @media (prefers-reduced-motion: reduce){ .to-top{transition:none;transform:none} }
+
+  footer{margin-top:56px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:.9rem}
+  footer h2{font-size:1.05rem;font-weight:800;color:var(--navy)}
+  footer h2 .zh{font-size:.76em;margin-left:8px}
+  footer ul{padding-left:1.2em;margin:10px 0}
+  footer li{margin:5px 0;overflow-wrap:anywhere}
+  footer strong{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="hero-inner">
+    <p class="kicker">NSW Stage 6 · NESA</p>
+    <h1>NSW HSC Chemistry — Syllabus Overview, Year 11–12<span class="zh">新南威尔士州 HSC 化学教纲总览（Year 11–12）</span></h1>
+    <p class="lede"><strong>Chemistry Stage 6 Syllabus (2017)</strong> is the syllabus current students sit — examined through the <strong>2028 HSC</strong>. The replacement <strong>Chemistry 11–12 Syllabus (2025)</strong> starts with Year 11 in Term 1, 2028, first HSC 2029. This page covers the 2017 syllabus in full, with the 2025 changes as an overview.<span class="zh-line">现行学生考的是 2017 版教纲，考至 2028 年 HSC；2025 版自 2028 年 Year 11 起实施，2029 年首次 HSC。本页完整覆盖 2017 版，2025 版只作总览。</span></p>
+    <div class="stats">
+      <div class="stat"><div class="n">2 <small>units / yr</small></div><div class="t">Board Developed Course<span class="zh">委员会制定课程，每年 2 个单元</span></div></div>
+      <div class="stat"><div class="n">120 <small>hrs / yr</small></div><div class="t">Indicative hours<span class="zh">每年建议课时 120 小时</span></div></div>
+      <div class="stat"><div class="n">8</div><div class="t">Modules (4 + 4)<span class="zh">共 8 个模块，Year 11 与 Year 12 各 4 个</span></div></div>
+      <div class="stat"><div class="n">15</div><div class="t">Outcomes<span class="zh">共 15 个学习成果</span></div></div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Contents 目录">
+  <div class="row">
+    <a href="#syllabus">Which syllabus <span class="zh">现行教纲</span></a>
+    <a href="#structure">Structure <span class="zh">课程结构</span></a>
+    <a href="#outcomes">Outcomes <span class="zh">学习成果</span></a>
+    <a href="#year11">Year 11 · Modules 1–4</a>
+    <a href="#year12">Year 12 · Modules 5–8</a>
+    <a href="#depth">Depth studies <span class="zh">深度研究</span></a>
+    <a href="#assessment">Assessment &amp; HSC exam <span class="zh">评估与考试</span></a>
+    <a href="#pathways">Pathways <span class="zh">先修与路径</span></a>
+    <a href="#sources">Sources <span class="zh">来源</span></a>
+  </div>
+</nav>
+
+<section id="syllabus">
+  <h2>Which syllabus is current<span class="zh">现行教纲是哪一版</span></h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>Chemistry Stage 6 Syllabus (2017)<span class="zh">化学 Stage 6 教纲（2017 版）— 现行</span></h3>
+      <p><strong>Implemented with Year 11 from Term 1, 2018 and Year 12 from Term 4, 2018; first HSC examination 2019.</strong> Updated by NESA Official Notices 30 March 2017 (NESA 18/17), 22 June 2017 (NESA 23/17) and 29 January 2018 (NESA 1/18). <strong>Examined through the 2028 HSC</strong> — students starting Year 11 in 2026 or 2027 sit their HSC in 2027 or 2028 under this syllabus.<span class="zh-line">2018 年第 1 学期起 Year 11 实施、2018 年第 4 学期起 Year 12 实施，2019 年首次 HSC 考试；考至 2028 年 HSC 为止。</span></p>
+    </div>
+    <div class="card">
+      <h3>Chemistry 11–12 Syllabus (2025)<span class="zh">化学 11–12 教纲（2025 版）— 替代版</span></h3>
+      <p><strong>Implementation: Year 11 from Term 1, 2028; Year 12 from Term 4, 2028; first HSC examination 2029.</strong> Planning and preparation runs 2026–2027. In 2028 both syllabuses run at once: Year 12 finishes on the 2017 syllabus while Year 11 starts on the 2025 syllabus.<span class="zh-line">Year 11 自 2028 年第 1 学期、Year 12 自 2028 年第 4 学期实施，2029 年首次 HSC 考试；2028 年两版并行。</span></p>
+    </div>
+  </div>
+
+  <div class="tblwrap">
+    <table>
+      <thead><tr>
+        <th>Year 11 starts<span class="zh-line">开始 Year 11</span></th>
+        <th>HSC year<span class="zh-line">HSC 年份</span></th>
+        <th>Syllabus<span class="zh-line">教纲</span></th>
+      </tr></thead>
+      <tbody>
+        <tr><td data-th="Year 11 starts">2026</td><td data-th="HSC year">2027</td><td data-th="Syllabus"><strong>2017</strong></td></tr>
+        <tr><td data-th="Year 11 starts">2027</td><td data-th="HSC year">2028</td><td data-th="Syllabus"><strong>2017 (last HSC)</strong> <span class="zh">最后一届</span></td></tr>
+        <tr><td data-th="Year 11 starts">2028</td><td data-th="HSC year">2029</td><td data-th="Syllabus"><strong>2025 (first HSC)</strong> <span class="zh">首届</span></td></tr>
+        <tr><td data-th="Year 11 starts">2029 onwards <span class="zh">及以后</span></td><td data-th="HSC year">2030 onwards <span class="zh">及以后</span></td><td data-th="Syllabus"><strong>2025</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="subhead">What the 2025 syllabus changes (overview only)<span class="zh">2025 版的主要变化（仅总览）</span></h3>
+  <div class="callout">
+    <p>Year 11 is reorganised from four modules into <strong>three focus areas</strong> — <strong>Properties and structure of matter</strong> (45 hours), <strong>Quantitative chemistry</strong> (35 hours), <strong>Chemical reactions</strong> (40 hours). Year 12 keeps <strong>four focus areas</strong> — <strong>Equilibrium</strong> (30 hours), <strong>Acid–base reactions</strong> (30 hours), <strong>Organic chemistry</strong> (30 hours), <strong>Applying chemical ideas</strong> (30 hours).<span class="zh-line">Year 11 由四个模块重组为三个重点领域：物质的性质与结构（45 小时）、定量化学（35 小时）、化学反应（40 小时）；Year 12 保持四个重点领域：平衡、酸碱反应、有机化学、化学思想的应用（各 30 小时）。</span></p>
+    <p>Each year is 120 indicative hours, including <strong>10 hours of depth studies</strong> (down from 15), with at least one depth study in each year. <strong>Working scientifically</strong> is integrated throughout rather than as a separate 60-hour block. New outcome codes: <code>CH-11-01</code> to <code>CH-11-03</code>, <code>CH-12-01</code> to <code>CH-12-04</code>, and <code>CH-11WS-01</code> to <code>CH-11WS-07</code> / <code>CH-12WS-01</code> to <code>CH-12WS-07</code>.<span class="zh-line">每年 120 小时，含 10 小时深度研究（由 15 小时减少），每年至少一个；科学工作方法贯穿全程，不再是独立的 60 小时板块；成果代码更新。</span></p>
+  </div>
+</section>
+
+<section id="structure">
+  <h2>Course structure at a glance<span class="zh">课程结构一览</span></h2>
+  <p class="sub"><strong>Board Developed Course, 2 units in each of Year 11 and Year 12.</strong> Course numbers: <code>11050</code> Chemistry (Year 11), <code>15050</code> Chemistry (Year 12). <strong>120 indicative hours per year</strong> — 60 hours Working Scientifically skills + 60 hours modules (2017 syllabus course-structure tables; see the unverified note at the foot of the page).<span class="zh-line">委员会制定课程，每年 2 个单元；课程编号 Year 11 为 11050、Year 12 为 15050；每年 120 小时。</span></p>
+
+  <div class="pathway">
+    <div class="card stage-card">
+      <h3><span class="tag y11">Year 11</span> Modules 1–4<span class="zh">模块 1–4</span></h3>
+      <p><strong>Properties and Structure of Matter</strong> · <strong>Introduction to Quantitative Chemistry</strong> · <strong>Reactive Chemistry</strong> · <strong>Drivers of Reactions</strong><span class="zh-line">物质的性质与结构 · 定量化学导论 · 反应化学 · 反应的驱动力</span></p>
+    </div>
+    <div class="arrow" aria-hidden="true">→</div>
+    <div class="card stage-card">
+      <h3><span class="tag y12">Year 12</span> Modules 5–8<span class="zh">模块 5–8</span></h3>
+      <p><strong>Equilibrium and Acid Reactions</strong> · <strong>Acid/base Reactions</strong> · <strong>Organic Chemistry</strong> · <strong>Applying Chemical Ideas</strong><span class="zh-line">平衡与酸反应 · 酸碱反应 · 有机化学 · 化学思想的应用。Year 11 内容为 Year 12 的假定知识。</span></p>
+    </div>
+    <div class="arrow" aria-hidden="true">→</div>
+    <div class="card stage-card">
+      <h3>HSC examination<span class="zh">HSC 考试</span></h3>
+      <p><strong>One written paper, 100 marks, 3 hours</strong> + 5 minutes reading time; Modules 5–8 weighted approximately equally.<span class="zh-line">一份笔试试卷，100 分，3 小时 + 5 分钟阅读；模块 5–8 权重大致相等。</span></p>
+    </div>
+  </div>
+
+  <div class="grid3">
+    <div class="card">
+      <h3>Pattern of study<span class="zh">选课上限</span></h3>
+      <p>A student may count up to <strong>six units of Science in Year 11</strong> and <strong>seven units of Science in Year 12</strong> toward HSC pattern-of-study requirements.<span class="zh-line">Year 11 最多计 6 个科学单元，Year 12 最多计 7 个。</span></p>
+    </div>
+    <div class="card">
+      <h3>Prerequisites · Corequisites<span class="zh">先修 · 共修</span></h3>
+      <p><strong>Prerequisites: Nil. Corequisites: Nil.</strong> The Year 11 course is <strong>assumed knowledge</strong> for the Year 12 course; there is no formal Stage 5 prerequisite.<span class="zh-line">无先修、无共修要求；Year 11 内容是 Year 12 的假定知识。</span></p>
+    </div>
+    <div class="card">
+      <h3>Exclusions<span class="zh">不可同修</span></h3>
+      <p><code>16648</code> <strong>Chemical World Science Life Skills</strong> (2 units – Year 11 and Year 12).<span class="zh-line">不可与化学世界科学 Life Skills 同修。</span></p>
+    </div>
+  </div>
+</section>
+
+<section id="outcomes">
+  <h2>Outcomes<span class="zh">学习成果</span></h2>
+  <p class="sub"><strong>15 outcomes in total</strong> — 7 Working Scientifically (common to both years) + 4 Year 11 Knowledge and Understanding + 4 Year 12 Knowledge and Understanding. Each module emphasises some Working Scientifically skills; all are developed across the course.<span class="zh-line">共 15 个成果：7 个科学工作方法（两年级共用）+ Year 11 知识与理解 4 个 + Year 12 知识与理解 4 个。</span></p>
+
+  <div class="controls" role="group" aria-label="Filter outcomes 筛选成果">
+    <button class="chip" type="button" data-filter="all" aria-pressed="true">All <span class="zh">全部</span></button>
+    <button class="chip" type="button" data-filter="ws" aria-pressed="false">Working Scientifically <span class="zh">科学工作方法</span></button>
+    <button class="chip" type="button" data-filter="y11" aria-pressed="false">Year 11</button>
+    <button class="chip" type="button" data-filter="y12" aria-pressed="false">Year 12</button>
+    <input class="searchbox" id="outcome-search" type="search" placeholder="Search outcomes 搜索成果…" aria-label="Search outcomes 搜索成果">
+  </div>
+  <p class="countline" id="outcome-count" aria-live="polite"></p>
+
+  <div class="tblwrap">
+    <table id="outcomes-table">
+      <thead><tr>
+        <th>Code<span class="zh-line">代码</span></th>
+        <th>Outcome — a student:<span class="zh-line">成果</span></th>
+        <th>Group<span class="zh-line">类别</span></th>
+      </tr></thead>
+      <tbody>
+        <tr data-group="ws"><td data-th="Code"><code>CH11/12-1</code></td><td data-th="Outcome"><strong>develops and evaluates questions and hypotheses for scientific investigation</strong><span class="zh-line">提出并评估科学探究的问题与假设 — Questioning and Predicting 提问与预测</span></td><td data-th="Group"><span class="tag ws">Working Scientifically</span></td></tr>
+        <tr data-group="ws"><td data-th="Code"><code>CH11/12-2</code></td><td data-th="Outcome"><strong>designs and evaluates investigations in order to obtain primary and secondary data and information</strong><span class="zh-line">设计并评估探究，以获取一手与二手数据和信息 — Planning Investigations 规划探究</span></td><td data-th="Group"><span class="tag ws">Working Scientifically</span></td></tr>
+        <tr data-group="ws"><td data-th="Code"><code>CH11/12-3</code></td><td data-th="Outcome"><strong>conducts investigations to collect valid and reliable primary and secondary data and information</strong><span class="zh-line">开展探究，收集有效可靠的一手与二手数据和信息 — Conducting Investigations 开展探究</span></td><td data-th="Group"><span class="tag ws">Working Scientifically</span></td></tr>
+        <tr data-group="ws"><td data-th="Code"><code>CH11/12-4</code></td><td data-th="Outcome"><strong>selects and processes appropriate qualitative and quantitative data and information using a range of appropriate media</strong><span class="zh-line">选择并处理适当的定性与定量数据和信息 — Processing Data and Information 处理数据与信息</span></td><td data-th="Group"><span class="tag ws">Working Scientifically</span></td></tr>
+        <tr data-group="ws"><td data-th="Code"><code>CH11/12-5</code></td><td data-th="Outcome"><strong>analyses and evaluates primary and secondary data and information</strong><span class="zh-line">分析并评估一手与二手数据和信息 — Analysing Data and Information 分析数据与信息</span></td><td data-th="Group"><span class="tag ws">Working Scientifically</span></td></tr>
+        <tr data-group="ws"><td data-th="Code"><code>CH11/12-6</code></td><td data-th="Outcome"><strong>solves scientific problems using primary and secondary data, critical thinking skills and scientific processes</strong><span class="zh-line">运用一手与二手数据、批判性思维和科学过程解决科学问题 — Problem Solving 解决问题</span></td><td data-th="Group"><span class="tag ws">Working Scientifically</span></td></tr>
+        <tr data-group="ws"><td data-th="Code"><code>CH11/12-7</code></td><td data-th="Outcome"><strong>communicates scientific understanding using suitable language and terminology for a specific audience or purpose</strong><span class="zh-line">用适合特定受众与目的的语言和术语交流科学理解 — Communicating 交流</span></td><td data-th="Group"><span class="tag ws">Working Scientifically</span></td></tr>
+        <tr data-group="y11"><td data-th="Code"><code>CH11-8</code></td><td data-th="Outcome"><strong>explores the properties and trends in the physical, structural and chemical aspects of matter</strong><span class="zh-line">探索物质在物理、结构与化学方面的性质与趋势</span></td><td data-th="Group"><span class="tag y11">Year 11 · Module 1</span></td></tr>
+        <tr data-group="y11"><td data-th="Code"><code>CH11-9</code></td><td data-th="Outcome"><strong>describes, applies and quantitatively analyses the mole concept and stoichiometric relationships</strong><span class="zh-line">描述、应用并定量分析摩尔概念与化学计量关系</span></td><td data-th="Group"><span class="tag y11">Year 11 · Module 2</span></td></tr>
+        <tr data-group="y11"><td data-th="Code"><code>CH11-10</code></td><td data-th="Outcome"><strong>explores the many different types of chemical reactions, in particular the reactivity of metals, and the factors that affect the rate of chemical reactions</strong><span class="zh-line">探索多种化学反应类型，特别是金属的反应性与影响反应速率的因素</span></td><td data-th="Group"><span class="tag y11">Year 11 · Module 3</span></td></tr>
+        <tr data-group="y11"><td data-th="Code"><code>CH11-11</code></td><td data-th="Outcome"><strong>analyses the energy considerations in the driving force for chemical reactions</strong><span class="zh-line">分析化学反应驱动力中的能量因素</span></td><td data-th="Group"><span class="tag y11">Year 11 · Module 4</span></td></tr>
+        <tr data-group="y12"><td data-th="Code"><code>CH12-12</code></td><td data-th="Outcome"><strong>explains the characteristics of equilibrium systems, and the factors that affect these systems</strong><span class="zh-line">解释平衡体系的特征及其影响因素</span></td><td data-th="Group"><span class="tag y12">Year 12 · Module 5</span></td></tr>
+        <tr data-group="y12"><td data-th="Code"><code>CH12-13</code></td><td data-th="Outcome"><strong>describes, explains and quantitatively analyses acids and bases using contemporary models</strong><span class="zh-line">用当代模型描述、解释并定量分析酸和碱</span></td><td data-th="Group"><span class="tag y12">Year 12 · Module 6</span></td></tr>
+        <tr data-group="y12"><td data-th="Code"><code>CH12-14</code></td><td data-th="Outcome"><strong>analyses the structure of, and predicts reactions involving, carbon compounds</strong><span class="zh-line">分析碳化合物的结构并预测其反应</span></td><td data-th="Group"><span class="tag y12">Year 12 · Module 7</span></td></tr>
+        <tr data-group="y12"><td data-th="Code"><code>CH12-15</code></td><td data-th="Outcome"><strong>describes and evaluates chemical systems used to design and analyse chemical processes</strong><span class="zh-line">描述并评估用于设计与分析化学过程的化学体系</span></td><td data-th="Group"><span class="tag y12">Year 12 · Module 8</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="year11">
+  <h2>Year 11 modules — topics and key points<span class="zh">Year 11 各模块 — 主题与要点</span></h2>
+
+  <article class="module y11">
+    <header>
+      <h3>Module 1: Properties and Structure of Matter<span class="zh">模块 1：物质的性质与结构</span> <code>CH11-8</code></h3>
+      <p class="focus"><strong>Content focus:</strong> students analyse trends and patterns in the properties of pure substances and use these to predict the properties of other pure substances; this knowledge is used to determine how substances can be separated, and how the periodic table and atomic theory developed.<span class="zh-line">学生分析纯物质性质的趋势与规律并以此预测其他物质的性质；理解周期表与原子理论的发展。</span></p>
+    </header>
+    <div class="body">
+      <ul class="topics">
+        <li><span class="tname">Properties of Matter<span class="zh">物质的性质</span></span><span class="q">“How do the properties of substances help us to classify and separate them?” <span class="zh">物质的性质如何帮助我们分类与分离它们？</span></span></li>
+        <li><span class="tname">Atomic structure and atomic mass<span class="zh">原子结构与原子质量</span></span><span class="q">“Why are atoms of elements different from one another?” <span class="zh">为什么不同元素的原子各不相同？</span></span></li>
+        <li><span class="tname">Periodicity<span class="zh">周期性</span></span><span class="q">“Are there patterns in the properties of elements?” <span class="zh">元素的性质有规律吗？</span></span></li>
+        <li><span class="tname">Bonding<span class="zh">化学键</span></span><span class="q">“What binds atoms together in elements and compounds?” <span class="zh">是什么把元素与化合物中的原子结合在一起？</span></span></li>
+      </ul>
+      <ol class="keypoints">
+        <li><strong>Pure substances vs mixtures; separation by physical properties</strong> — homogeneous and heterogeneous mixtures, separation techniques, percentage composition, IUPAC nomenclature of inorganic substances.<span class="zh-line">纯物质与混合物；按物理性质分离。</span></li>
+        <li><strong>Atomic structure, isotopes and electron configuration</strong> — protons, neutrons, electrons; stable and unstable isotopes; discrete energy levels, spdf notation; relative atomic mass from isotopic composition; flame tests and spectral evidence (Bohr model, Schrödinger model); radioisotopes and nuclear reactions.<span class="zh-line">原子结构、同位素与电子排布。</span></li>
+        <li><strong>Periodic trends</strong> — state at room temperature, electronic configuration, atomic radii, first ionisation energy, electronegativity, reactivity with water, across periods and down groups.<span class="zh-line">周期趋势。</span></li>
+        <li><strong>Bonding and structure determine properties</strong> — electronegativity and ionic vs covalent character; Lewis dot diagrams; molecular shapes; allotropy; ionic networks, covalent networks (diamond, silicon dioxide), covalent molecular, metallic structures; intermolecular vs intramolecular forces and how they explain physical properties.<span class="zh-line">化学键与结构决定性质。</span></li>
+      </ol>
+    </div>
+  </article>
+
+  <article class="module y11">
+    <header>
+      <h3>Module 2: Introduction to Quantitative Chemistry<span class="zh">模块 2：定量化学导论</span> <code>CH11-9</code></h3>
+      <p class="focus"><strong>Content focus:</strong> students are introduced to the quantitative nature of chemistry — using the mole concept to quantify reactions, predict yields and calculate masses of reactants and products, solid, liquid or gas.<span class="zh-line">学生初识化学的定量本质——用摩尔概念定量反应、预测产率、计算反应物与产物的质量。</span></p>
+    </header>
+    <div class="body">
+      <ul class="topics">
+        <li><span class="tname">Chemical Reactions and Stoichiometry<span class="zh">化学反应与化学计量</span></span><span class="q">“What happens in chemical reactions?” <span class="zh">化学反应中发生了什么？</span></span></li>
+        <li><span class="tname">Mole Concept<span class="zh">摩尔概念</span></span><span class="q">“How are measurements made in chemistry?” <span class="zh">化学中如何进行测量？</span></span></li>
+        <li><span class="tname">Concentration and Molarity<span class="zh">浓度与摩尔浓度</span></span><span class="q">“How are chemicals in solutions measured?” <span class="zh">溶液中的化学物质如何测量？</span></span></li>
+        <li><span class="tname">Gas Laws<span class="zh">气体定律</span></span><span class="q">“How does the Ideal Gas Law relate to all other Gas Laws?” <span class="zh">理想气体定律与其他气体定律有何关系？</span></span></li>
+      </ul>
+      <ol class="keypoints">
+        <li><strong>The mole and Avogadro's constant</strong> — n = m/MM; masses, chemical amounts and numbers of particles; percentage composition, empirical formulae, limiting reagent.<span class="zh-line">摩尔与阿伏伽德罗常数。</span></li>
+        <li><strong>Stoichiometry and conservation of mass</strong> — balancing equations; mass changes in reactions; quantitative relationships in solids, liquids and gases.<span class="zh-line">化学计量与质量守恒。</span></li>
+        <li><strong>Concentration, molarity and dilutions</strong> — c = n/V; making a standard solution; dilutions (moles before = moles after).<span class="zh-line">浓度、摩尔浓度与稀释。</span></li>
+        <li><strong>Gas laws</strong> — Boyle's, Charles', Gay-Lussac's and Avogadro's laws and how each is a special case of the Ideal Gas Law.<span class="zh-line">气体定律。</span></li>
+      </ol>
+    </div>
+  </article>
+
+  <article class="module y11">
+    <header>
+      <h3>Module 3: Reactive Chemistry<span class="zh">模块 3：反应化学</span> <code>CH11-10</code></h3>
+      <p class="focus"><strong>Content focus:</strong> all chemical reactions create new substances with energy transformations; students study how chemicals react, the changes in matter and energy, and how reactions are harnessed to make useful products.<span class="zh-line">所有化学反应都生成新物质并伴随能量转化；学生学习化学物质如何反应、反应中的物质与能量变化，以及如何利用反应制造有用的产品。</span></p>
+    </header>
+    <div class="body">
+      <ul class="topics">
+        <li><span class="tname">Chemical Reactions<span class="zh">化学反应</span></span><span class="q">“What are the products of a chemical reaction?” <span class="zh">化学反应的产物是什么？</span></span></li>
+        <li><span class="tname">Predicting Reactions of Metals<span class="zh">预测金属反应</span></span><span class="q">“How is the reactivity of various metals predicted?” <span class="zh">如何预测各种金属的反应性？</span></span></li>
+        <li><span class="tname">Rates of Reactions<span class="zh">反应速率</span></span><span class="q">“What affects the rate of a chemical reaction?” <span class="zh">什么影响化学反应速率？</span></span></li>
+      </ul>
+      <ol class="keypoints">
+        <li><strong>Types of reaction and their products</strong> — synthesis, decomposition, combustion, precipitation, acid/base, acid/carbonate; indicators of chemical change; modelling atom rearrangement and conservation of atoms.<span class="zh-line">反应类型与产物。</span></li>
+        <li><strong>Metal reactivity and redox</strong> — activity series from practical investigations (water, dilute acid, oxygen, other metal ions); patterns vs ionisation energy, atomic radius, electronegativity; oxidation and reduction in terms of electron transfer and oxidation numbers; galvanic half-cells, standard reduction potentials, cell potentials and spontaneity.<span class="zh-line">金属反应性与氧化还原。</span></li>
+        <li><strong>Reaction rates and collision theory</strong> — temperature, surface area, concentration, catalysts; activation energy, collisions and molecular orientation.<span class="zh-line">反应速率与碰撞理论。</span></li>
+      </ol>
+    </div>
+  </article>
+
+  <article class="module y11">
+    <header>
+      <h3>Module 4: Drivers of Reactions<span class="zh">模块 4：反应的驱动力</span> <code>CH11-11</code></h3>
+      <p class="focus"><strong>Content focus:</strong> students investigate what initiates and drives a reaction — the relationship between enthalpy and entropy in Gibbs free energy, and their roles in spontaneity.<span class="zh-line">学生探究什么引发并驱动反应——焓与熵在吉布斯自由能中的关系及其在自发性中的作用。</span></p>
+    </header>
+    <div class="body">
+      <ul class="topics">
+        <li><span class="tname">Energy Changes in Chemical Reactions<span class="zh">化学反应中的能量变化</span></span><span class="q">“What energy changes occur in chemical reactions?” <span class="zh">化学反应中发生哪些能量变化？</span></span></li>
+        <li><span class="tname">Enthalpy and Hess's Law<span class="zh">焓与赫斯定律</span></span><span class="q">“How much energy does it take to break bonds, and how much is released when bonds are formed?” <span class="zh">断键需要多少能量，成键释放多少能量？</span></span></li>
+        <li><span class="tname">Entropy and Gibbs Free Energy<span class="zh">熵与吉布斯自由能</span></span><span class="q">“How can enthalpy and entropy be used to explain reaction spontaneity?” <span class="zh">如何用焓与熵解释反应的自发性？</span></span></li>
+      </ul>
+      <ol class="keypoints">
+        <li><strong>Endothermic vs exothermic; calorimetry</strong> — measuring temperature changes (combustion, dissolving ionic substances); q = mcΔT; energy profile diagrams, activation energy, catalysts.<span class="zh-line">吸热与放热；量热法。</span></li>
+        <li><strong>Enthalpy and Hess's Law</strong> — enthalpy change in terms of breaking and forming bonds; conservation of energy; Hess's Law with standard enthalpy and bond energy data (e.g. carbon → carbon monoxide → carbon dioxide); heat of combustion; photosynthesis and respiration.<span class="zh-line">焓与赫斯定律。</span></li>
+        <li><strong>Entropy, Gibbs free energy and spontaneity</strong> — ΔG = ΔH − TΔS; predicting entropy changes from balanced equations; classifying reactions as spontaneous or non-spontaneous; effect of temperature on spontaneity.<span class="zh-line">熵、吉布斯自由能与自发性。</span></li>
+      </ol>
+    </div>
+  </article>
+</section>
+
+<section id="year12">
+  <h2>Year 12 modules — topics and key points<span class="zh">Year 12 各模块 — 主题与要点</span></h2>
+
+  <article class="module y12">
+    <header>
+      <h3>Module 5: Equilibrium and Acid Reactions<span class="zh">模块 5：平衡与酸反应</span> <code>CH12-12</code></h3>
+      <p class="focus"><strong>Content focus:</strong> chemical systems may be open or closed; students study how temperature, concentration and pressure affect equilibrium (Le Chatelier's principle), quantify equilibrium with K<sub>eq</sub>, and use K<sub>sp</sub> to predict precipitation.<span class="zh-line">化学体系可以是开放或封闭的；学生学习温度、浓度与压强如何影响平衡（勒夏特列原理），用 K<sub>eq</sub> 定量平衡，用 K<sub>sp</sub> 预测沉淀。</span></p>
+    </header>
+    <div class="body">
+      <ul class="topics">
+        <li><span class="tname">Static and Dynamic Equilibrium<span class="zh">静态与动态平衡</span></span><span class="q">“What happens when chemical reactions do not go through to completion?” <span class="zh">化学反应没有进行到底时会发生什么？</span></span></li>
+        <li><span class="tname">Factors that Affect Equilibrium<span class="zh">影响平衡的因素</span></span><span class="q">“What factors affect equilibrium and how?” <span class="zh">哪些因素影响平衡，如何影响？</span></span></li>
+        <li><span class="tname">Calculating the Equilibrium Constant (K<sub>eq</sub>)<span class="zh">平衡常数计算</span></span><span class="q">“How can the position of equilibrium be described and what does the equilibrium constant represent?” <span class="zh">如何描述平衡位置，平衡常数代表什么？</span></span></li>
+        <li><span class="tname">Solution Equilibria<span class="zh">溶液平衡</span></span><span class="q">“How does solubility relate to chemical equilibrium?” <span class="zh">溶解度与化学平衡有何关系？</span></span></li>
+      </ul>
+      <ol class="keypoints">
+        <li><strong>Static vs dynamic equilibrium; open vs closed systems</strong> — reversibility (cobalt(II) chloride, iron(III) thiocyanate); non-equilibrium systems (combustion, photosynthesis) in terms of entropy and enthalpy.<span class="zh-line">静态与动态平衡；开放与封闭体系。</span></li>
+        <li><strong>Le Chatelier's principle</strong> — effects of temperature, concentration, volume/pressure; explained via collision theory; activation energy and heat of reaction vs equilibrium position.<span class="zh-line">勒夏特列原理。</span></li>
+        <li><strong>K<sub>eq</sub> calculations</strong> — equilibrium expressions for homogeneous reactions in solution; finding K<sub>eq</sub> and concentrations; predicting reaction direction; temperature effect on K<sub>eq</sub>.<span class="zh-line">K<sub>eq</sub> 计算。</span></li>
+        <li><strong>Solubility equilibria and K<sub>sp</sub></strong> — dissolution of ionic compounds; solubility rules; predicting precipitation on mixing ionic solutions; deriving K<sub>sp</sub> expressions and calculating solubility.<span class="zh-line">溶解平衡与 K<sub>sp</sub>。</span></li>
+      </ol>
+    </div>
+  </article>
+
+  <article class="module y12">
+    <header>
+      <h3>Module 6: Acid/base Reactions<span class="zh">模块 6：酸碱反应</span> <code>CH12-13</code></h3>
+      <p class="focus"><strong>Content focus:</strong> students analyse how and why the definitions of acid and base have changed over time, how acids react in characteristic patterns, and why monitoring acidity (pH, indicators) matters in everyday life, the body, industry and the environment.<span class="zh-line">学生分析酸和碱的定义如何随时间演变、酸如何按特征模式反应，以及监测酸度在日常生活、人体、工业与环境中的重要性。</span></p>
+    </header>
+    <div class="body">
+      <ul class="topics">
+        <li><span class="tname">Properties of Acids and Bases<span class="zh">酸和碱的性质</span></span><span class="q">“What is an acid and what is a base?” <span class="zh">什么是酸，什么是碱？</span></span></li>
+        <li><span class="tname">Using Brønsted–Lowry Theory<span class="zh">布朗斯特–劳里理论的应用</span></span><span class="q">“What is the role of water in solutions of acids and bases?” <span class="zh">水在酸碱溶液中起什么作用？</span></span></li>
+        <li><span class="tname">Quantitative Analysis<span class="zh">定量分析</span></span><span class="q">“How are solutions of acids and bases analysed?” <span class="zh">酸碱溶液如何分析？</span></span></li>
+      </ul>
+      <ol class="keypoints">
+        <li><strong>Acid/base models over time</strong> — Arrhenius vs Brønsted–Lowry theory and the limitations of each; IUPAC nomenclature and properties of common inorganic acids and bases; indicators; enthalpy of neutralisation.<span class="zh-line">酸碱模型的发展。</span></li>
+        <li><strong>pH, strength and concentration</strong> — pH, pOH, [H⁺], [OH⁻]; strong vs weak vs concentrated vs dilute; conjugate acid/base pairs; amphiprotic salts (e.g. sodium hydrogen carbonate); pH of diluted or mixed solutions.<span class="zh-line">pH、强度与浓度。</span></li>
+        <li><strong>Titrations and K<sub>a</sub>/pK<sub>a</sub></strong> — titration curves and conductivity graphs (strong/weak acid–base combinations); K<sub>a</sub> and pK<sub>a</sub> = −log₁₀(K<sub>a</sub>); buffers, their preparation and importance in natural systems; analysis of household substances (soft drink, wine, juice, medicine).<span class="zh-line">滴定与 K<sub>a</sub>/pK<sub>a</sub>。</span></li>
+      </ol>
+    </div>
+  </article>
+
+  <article class="module y12">
+    <header>
+      <h3>Module 7: Organic Chemistry<span class="zh">模块 7：有机化学</span> <code>CH12-14</code></h3>
+      <p class="focus"><strong>Content focus:</strong> students focus on the principles and applications of chemical synthesis — each class of organic compound has characteristic properties and reactions based on its functional groups; these are used to identify compounds and to synthesise pharmaceuticals, fuels and polymers.<span class="zh-line">学生学习有机化学合成的原理与应用——每类有机化合物因官能团不同而有特征性质与反应；以此鉴定化合物并合成药物、燃料与聚合物。</span></p>
+    </header>
+    <div class="body">
+      <ul class="topics">
+        <li><span class="tname">Nomenclature<span class="zh">命名法</span></span><span class="q">“How do we systematically name organic chemical compounds?” <span class="zh">如何系统命名有机化合物？</span></span></li>
+        <li><span class="tname">Hydrocarbons<span class="zh">烃</span></span><span class="q">“How can hydrocarbons be classified based on their structure and reactivity?” <span class="zh">如何按结构与反应性给烃分类？</span></span></li>
+        <li><span class="tname">Products of Reactions Involving Hydrocarbons<span class="zh">烃反应的产物</span></span><span class="q">“What are the products of reactions of hydrocarbons and how do they react?” <span class="zh">烃反应的产物是什么，如何反应？</span></span></li>
+        <li><span class="tname">Alcohols<span class="zh">醇</span></span><span class="q">“How can alcohols be produced and what are their properties?” <span class="zh">醇如何制得，有何性质？</span></span></li>
+        <li><span class="tname">Reactions of Organic Acids and Bases<span class="zh">有机酸碱反应</span></span><span class="q">“What are the properties of organic acids and bases?” <span class="zh">有机酸和有机碱有何性质？</span></span></li>
+        <li><span class="tname">Polymers<span class="zh">聚合物</span></span><span class="q">“What are the properties and uses of polymers?” <span class="zh">聚合物有何性质与用途？</span></span></li>
+      </ul>
+      <ol class="keypoints">
+        <li><strong>IUPAC nomenclature to C8; isomers</strong> — alkanes, alkenes, alkynes, alcohols (primary, secondary, tertiary), aldehydes and ketones, carboxylic acids, amines and amides, halogenated compounds; chain, position and functional group isomers.<span class="zh-line">IUPAC 命名法（至 C8）；同分异构体。</span></li>
+        <li><strong>Hydrocarbons: structure, bonding and reactions</strong> — homologous series to C8; single/double/triple bonds and molecular shape; addition of H₂, X₂, HX, H₂O to unsaturated hydrocarbons; substitution of saturated hydrocarbons with halogens; environmental, economic and sociocultural implications of obtaining hydrocarbons.<span class="zh-line">烃：结构、成键与反应。</span></li>
+        <li><strong>Alcohols and organic acids/bases</strong> — alcohol properties and bonding; combustion, dehydration, substitution with HX, oxidation; production by substitution and fermentation; oxidation products of primary and secondary alcohols; organic vs biofuel (ethanol); esters in the school laboratory; soaps and detergents; multi-step synthesis flow charts.<span class="zh-line">醇与有机酸碱。</span></li>
+        <li><strong>Polymers</strong> — addition polymers (polyethylene PE, polyvinyl chloride PVC, polystyrene PS, polytetrafluoroethylene PTFE) vs condensation polymers (nylon, polyesters); structure, properties and uses; primary, secondary and tertiary structures of proteins, carbohydrates and synthetic polymers.<span class="zh-line">聚合物。</span></li>
+      </ol>
+    </div>
+  </article>
+
+  <article class="module y12">
+    <header>
+      <h3>Module 8: Applying Chemical Ideas<span class="zh">模块 8：化学思想的应用</span> <code>CH12-15</code></h3>
+      <p class="focus"><strong>Content focus:</strong> identification and analysis of chemicals matters in research, medicine, environmental management, quality control and mining; students identify and quantify ions in water, deduce organic structures from spectra, and evaluate chemical synthesis design.<span class="zh-line">鉴定与分析化学物质在科研、医学、环境管理、质量控制与采矿中至关重要；学生鉴定并定量水中的离子、从光谱推断有机结构、评估化学合成设计。</span></p>
+    </header>
+    <div class="body">
+      <ul class="topics">
+        <li><span class="tname">Analysis of Inorganic Substances<span class="zh">无机物的分析</span></span><span class="q">“How are the ions present in the environment identified and measured?” <span class="zh">环境中的离子如何鉴定与测量？</span></span></li>
+        <li><span class="tname">Analysis of Organic Substances<span class="zh">有机物的分析</span></span><span class="q">“How is information about the reactivity and structure of organic compounds obtained?” <span class="zh">有机化合物的反应性与结构信息如何获得？</span></span></li>
+        <li><span class="tname">Chemical Synthesis and Design<span class="zh">化学合成与设计</span></span><span class="q">“What are the implications for society of chemical synthesis and design?” <span class="zh">化学合成与设计对社会有何影响？</span></span></li>
+      </ul>
+      <ol class="keypoints">
+        <li><strong>Qualitative analysis of ions in water</strong> — flame tests, precipitation and complexation reactions to test for cations Ba²⁺, Ca²⁺, Mg²⁺, Pb²⁺, Ag⁺, Cu²⁺, Fe²⁺, Fe³⁺ and anions Cl⁻, Br⁻, I⁻, OH⁻, CH₃COO⁻, CO₃²⁻, SO₄²⁻, PO₄³⁻; environmental monitoring.<span class="zh-line">水中离子的定性分析。</span></li>
+        <li><strong>Quantitative analysis</strong> — gravimetric analysis, precipitation titrations, colorimetry, ultraviolet-visible spectrophotometry, atomic absorption spectroscopy.<span class="zh-line">定量分析。</span></li>
+        <li><strong>Organic structure determination</strong> — functional-group tests (C=C double bonds, hydroxyl groups, carboxylic acids); proton (¹H) and carbon-13 (¹³C) NMR spectroscopy, mass spectrometry, infrared spectroscopy.<span class="zh-line">有机结构测定。</span></li>
+        <li><strong>Designing a synthesis</strong> — availability of reagents, reaction conditions, yield and purity, industrial uses (pharmaceuticals, cosmetics, cleaning products, fuels), environmental, social and economic issues.<span class="zh-line">合成设计。</span></li>
+      </ol>
+    </div>
+  </article>
+</section>
+
+<section id="depth">
+  <h2>Depth studies and practical investigations<span class="zh">深度研究与实践探究</span></h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>Depth studies (2017 syllabus)<span class="zh">深度研究（2017 版）</span></h3>
+      <ul>
+        <li><strong>15 hours of in-class time in each of Year 11 and Year 12</strong>, within the 120 indicative course hours; <strong>at least one depth study in both years</strong>.<span class="zh-line">每年 15 小时课堂时间，包含在 120 小时内；每年至少一个。</span></li>
+        <li><strong>Requirements:</strong> <strong>Questioning and Predicting</strong> (<code>CH11/12-1</code>) and <strong>Communicating</strong> (<code>CH11/12-7</code>) in both years, plus at least two additional Working Scientifically outcomes and further development of at least one Knowledge and Understanding outcome in all depth studies.<span class="zh-line">每年必须涵盖提问与预测、交流两项成果，另加至少两项其他科学工作方法成果和至少一项知识与理解成果。</span></li>
+        <li><strong>Forms:</strong> one investigation/activity or a series; practical and/or secondary-sourced investigations; presentations, research assignments or fieldwork reports; extension of course concepts; design and invent, working models, portfolios; data analysis. Individual or collaborative; one block or spread over the year.<span class="zh-line">形式多样，可个人或协作，可集中或分散进行。</span></li>
+        <li><strong>Ideas in the syllabus:</strong> design and conduct experiments; test a claim; test a device; documentary or media report; literature review; evidence-based argument; journal article; historical or theoretical essay; environmental management plan; analyse fiction or film for scientific relevance; investigate emerging technologies.<span class="zh-line">教纲所列方向。</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Practical investigations (2017 syllabus)<span class="zh">实践探究（2017 版）</span></h3>
+      <p><strong>A minimum of 35 hours of course time in each year, including time in depth studies.</strong> Practical investigations include laboratory experiments (including digital technologies) and fieldwork. Secondary-sourced investigations include locating, accessing, using and reorganising secondary data/information.<span class="zh-line">每年至少 35 小时，包括深度研究中的实践时间。</span></p>
+      <h3 style="margin-top:18px">2025 syllabus — different numbers<span class="zh">2025 版数字不同</span></h3>
+      <p><strong>10 hours of depth studies per year</strong> (at least one in each year), including Working Scientifically content from <strong>Questioning and predicting</strong> plus content from at least one other focus area. Scientific investigations (practical and secondary-source) are embedded in each focus area rather than given a separate hour minimum.<span class="zh-line">每年 10 小时深度研究；科学探究嵌入各重点领域，不再单独设最低时数。</span></p>
+    </div>
+  </div>
+</section>
+
+<section id="assessment">
+  <h2>Assessment and the HSC exam<span class="zh">评估与 HSC 考试</span></h2>
+
+  <h3 class="subhead">School-based assessment (2017 syllabus)<span class="zh">校内评估</span></h3>
+  <p class="sub"><strong>Year 11:</strong> schools submit a <strong>grade</strong> for each student (Common Grade Scale for Preliminary courses), based on professional on-balance judgement of all assessment information. <strong>Year 12:</strong> schools submit a <strong>school-based assessment mark</strong> for each candidate. Schools decide the number, type and weighting of tasks, with individual tasks weighted <strong>10–40%</strong>, and a limit of <strong>one take-home task worth no more than 15%</strong>.<span class="zh-line">Year 11 提交等级，Year 12 提交校内评估分；单项任务权重 10–40%，带回家任务最多一项且不超过 15%。</span></p>
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th>Component<span class="zh-line">组成部分（两年相同）</span></th><th>Weighting<span class="zh-line">权重</span></th></tr></thead>
+      <tbody>
+        <tr><td data-th="Component"><strong>Skills in working scientifically</strong><span class="zh-line">科学工作方法技能</span></td><td data-th="Weighting"><strong>60%</strong></td></tr>
+        <tr><td data-th="Component"><strong>Knowledge and understanding of course content</strong><span class="zh-line">课程内容的知识与理解</span></td><td data-th="Weighting"><strong>40%</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="sub">2025 syllabus: same 60/40 component weightings (secondary sources citing NESA).<span class="zh-line">2025 版权重相同（据引用 NESA 的二手来源）。</span></p>
+
+  <h3 class="subhead">HSC examination specifications (2017 syllabus)<span class="zh">HSC 考试规格（2017 版）</span></h3>
+  <div class="grid2">
+    <div class="card">
+      <h3>The paper<span class="zh">试卷</span></h3>
+      <ul>
+        <li><strong>One written paper, 100 marks. Time allowed: 3 hours plus 5 minutes reading time.</strong><span class="zh-line">一份笔试试卷，100 分；3 小时作答 + 5 分钟阅读。</span></li>
+        <li><strong>A data sheet, formulae sheet and Periodic Table are provided; NESA-approved calculators may be used.</strong><span class="zh-line">提供数据表、公式表与元素周期表；可使用 NESA 认可的计算器。</span></li>
+        <li><strong>Approximately equal weighting to Modules 5 to 8. Working Scientifically Skills questions are integrated throughout. The Year 11 course is assumed knowledge.</strong> Questions may require integrating knowledge, understanding and skills across the course.<span class="zh-line">模块 5–8 权重大致相等；科学工作方法题目贯穿全卷；Year 11 内容为假定知识。</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Sections<span class="zh">试卷结构</span></h3>
+      <ul>
+        <li><strong>Section I (20 marks):</strong> objective-response questions to the value of 20 marks (20 multiple-choice questions, 1 mark each, about 35 minutes suggested).<span class="zh-line">第一部分（20 分）：20 道选择题，每题 1 分，建议约 35 分钟。</span></li>
+        <li><strong>Section II (80 marks):</strong> questions may contain parts; <strong>20 to 25 items</strong>; <strong>at least two items worth 7 to 9 marks</strong> (about 2 hours 25 minutes suggested).<span class="zh-line">第二部分（80 分）：20–25 题，至少两题为 7–9 分，建议约 2 小时 25 分钟。</span></li>
+        <li><strong>2026 exam (for reference):</strong> Friday 30 October 2026, 9.25 am–12.30 pm (NESA 2026 HSC written exam timetable, via secondary sources — see unverified note).<span class="zh-line">2026 年考试参考：10 月 30 日星期五上午 9:25–12:30（经二手来源）。</span></li>
+        <li><strong>2025 syllabus exam (from 2029):</strong> same structure per the official sample paper — 100 marks, 3 hours, <strong>10 minutes reading time</strong>, Section I 20 marks, Section II 80 marks — from the sample examination materials, not the final specifications (see unverified note).<span class="zh-line">2025 版考试（2029 年起）：结构相同，阅读时间 10 分钟（据官方样卷）。</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="pathways">
+  <h2>Prerequisites, exclusions and pathways<span class="zh">先修、不可同修与升学路径</span></h2>
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th>Item<span class="zh-line">项目</span></th><th>Rule<span class="zh-line">规定</span></th></tr></thead>
+      <tbody>
+        <tr><td data-th="Item"><strong>Prerequisites</strong><span class="zh-line">先修要求</span></td><td data-th="Rule"><strong>Nil</strong> (official NESA course page, 2017 syllabus).<span class="zh-line">无。</span></td></tr>
+        <tr><td data-th="Item"><strong>Corequisites</strong><span class="zh-line">共修要求</span></td><td data-th="Rule"><strong>Nil</strong>.<span class="zh-line">无。</span></td></tr>
+        <tr><td data-th="Item"><strong>Exclusions</strong><span class="zh-line">不可同修</span></td><td data-th="Rule"><code>16648</code> <strong>Chemical World Science Life Skills</strong> (Year 11 and Year 12).<span class="zh-line">化学世界科学 Life Skills。</span></td></tr>
+        <tr><td data-th="Item"><strong>Assumed knowledge</strong><span class="zh-line">假定知识</span></td><td data-th="Rule">Year 11 Chemistry is assumed knowledge for Year 12 Chemistry. No formal Stage 5 prerequisite is stated in the 2017 syllabus; Stage 6 syllabuses build on the K–10 continuum generally. The 2025 syllabus states students “build on their learning from the Science 7–10 Syllabus (2023)”.<span class="zh-line">Year 11 化学是 Year 12 的假定知识；2017 版未设 Stage 5 正式先修。</span></td></tr>
+        <tr><td data-th="Item"><strong>2025 syllabus prerequisite</strong><span class="zh-line">2025 版先修</span></td><td data-th="Rule">The new Year 12 course introduces a formal Year 11 Chemistry prerequisite; no formal prerequisite for Year 11 entry. <em>Secondary sources citing NESA only — flagged unverified below.</em><span class="zh-line">新版 Year 12 设 Year 11 化学正式先修（仅二手来源，未核实）。</span></td></tr>
+        <tr><td data-th="Item"><strong>Science Extension (Year 12)</strong><span class="zh-line">科学拓展</span></td><td data-th="Rule">Available to students who showed achievement in, and/or aptitude for, any Stage 6 Science course (Biology, Chemistry, Earth and Environmental Science, Investigating Science or Physics) in Year 11.<span class="zh-line">Year 11 任一 Stage 6 科学课程表现优异或有潜质者可选。</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer id="sources">
+  <h2>Sources<span class="zh">来源</span></h2>
+  <p><strong>Official (NESA / NSW Government)</strong> <span class="zh">官方来源</span> — research date 30 December 2026:</p>
+  <ul>
+    <li><strong>Chemistry Stage 6 Syllabus (2017)</strong> — full syllabus PDF (© 2017 NESA): module content, inquiry questions, outcomes CH11/12-1–7, CH11-8–11, CH12-12–15, course structure, depth studies, practical requirements.</li>
+    <li><strong>Chemistry Stage 6 Syllabus (2017) — NESA course page</strong> (nsw.gov.au/education-and-training/nesa/curriculum/science/chemistry-stage-6-2017): module lists, course numbers 11050/15050, prerequisites nil, exclusions, depth studies 15 hours, practical investigations minimum 35 hours, Science Extension note.</li>
+    <li><strong>Assessment and reporting in Chemistry</strong> (nsw.gov.au/education-and-training/nesa/curriculum/science/chemistry-stage-6-2017/assessment-and-reporting): school-based assessment components and weightings (60/40), task rules, HSC exam specifications.</li>
+    <li><strong>Record of changes for Chemistry</strong> (nsw.gov.au/education-and-training/nesa/curriculum/science/chemistry-stage-6-2017/record-of-changes): Official Notice NESA 39/17 (6 October 2017) — implementation and first HSC 2019.</li>
+    <li><strong>Chemistry 11–12 Syllabus (2025) – Course overview</strong> (curriculum.nsw.edu.au/learning-areas/science/chemistry-11-12-2025/overview/course): 2025 focus areas and indicative hours, 10 hours depth studies, Working scientifically integration.</li>
+    <li><strong>Chemistry 11–12 Syllabus (2025) – information for school leaders</strong> (education.nsw.gov.au/teaching-and-learning/curriculum/science/leading-science-k-12/chemistry-11-12-2025-syllabus-information): implementation schedule, first HSC 2029.</li>
+    <li><strong>Chemistry 11–12 Syllabus (2025) – HSC sample examination materials</strong> (curriculum.nsw.edu.au, PDF): 100 marks, 3 hours, 10 minutes reading, Section I 20 / Section II 80.</li>
+  </ul>
+  <p><strong>Secondary (used only where flagged):</strong> tutorgum.com, kisacademics.com, learncoretutoring.com, examexplained.com.au, luxtuition.com.au. <span class="zh">二手来源仅在标注处使用。</span></p>
+
+  <div class="warnbox">
+    <p><strong>Could not verify — flagged on this page</strong> <span class="zh">未能核实</span></p>
+    <p>1. <strong>2025 syllabus HSC exam specifications (10 minutes reading time)</strong> — from the official <em>sample</em> examination materials, not the final specifications document. The 2017 spec (5 minutes reading) is verified from NESA's assessment page.</p>
+    <p>2. <strong>2025 syllabus formal Year 11 Chemistry prerequisite for Year 12</strong> — secondary sources citing NESA only; not read verbatim on an official page.</p>
+    <p>3. <strong>2017 course hour split (60 + 60)</strong> — read from the syllabus course-structure tables, but the PDF text extraction garbled the table layout; the 120-hour total and the 15-hour depth-study / 35-hour practical figures are clear.</p>
+    <p>4. <strong>Stage 5 Science as assumed knowledge for Year 11 Chemistry (2017)</strong> — no formal prerequisite exists (official: Nil); “builds on Stage 5” is a general continuum statement, not a chemistry-specific rule.</p>
+    <p>5. <strong>2025 syllabus focus-area content groups in detail</strong> — only partly read; not fully verified against the syllabus text.</p>
+    <p>6. <strong>School-based assessment task-count limits</strong> — mentioned in older secondary material; not verified in current ACE text. Only the verified rules are shown above.</p>
+    <p>7. <strong>2026 HSC Chemistry exam date/time</strong> (Fri 30 Oct 2026, 9.25 am–12.30 pm) — from secondary sources citing the NESA 2026 timetable; not read on the timetable page itself.</p>
+  </div>
+</footer>
+
+</div>
+
+<button type="button" class="to-top" id="to-top" hidden aria-label="Back to top 回到顶部"><span aria-hidden="true">↑</span> Top <span class="zh">回到顶部</span></button>
+
+<script>
+(function(){
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip[data-filter]'));
+  var rows = Array.prototype.slice.call(document.querySelectorAll('#outcomes-table tbody tr'));
+  var search = document.getElementById('outcome-search');
+  var count = document.getElementById('outcome-count');
+  var filter = 'all';
+  function apply(){
+    var q = (search.value || '').trim().toLowerCase();
+    var shown = 0;
+    rows.forEach(function(r){
+      var okGroup = filter === 'all' || r.getAttribute('data-group') === filter;
+      var okText = !q || r.textContent.toLowerCase().indexOf(q) !== -1;
+      var show = okGroup && okText;
+      r.hidden = !show;
+      if (show) shown++;
+    });
+    count.textContent = 'Showing ' + shown + ' of ' + rows.length + ' outcomes · 显示 ' + shown + ' / ' + rows.length + ' 个成果';
+  }
+  chips.forEach(function(c){
+    c.addEventListener('click', function(){
+      filter = c.getAttribute('data-filter');
+      chips.forEach(function(x){ x.setAttribute('aria-pressed', x === c ? 'true' : 'false'); });
+      apply();
+    });
+  });
+  search.addEventListener('input', apply);
+  apply();
+
+  var toTop = document.getElementById('to-top');
+  var hideTimer = null;
+  function onScroll(){
+    if (window.scrollY > 600) {
+      if (hideTimer) { clearTimeout(hideTimer); hideTimer = null; }
+      if (toTop.hidden) {
+        toTop.hidden = false;
+        requestAnimationFrame(function(){
+          requestAnimationFrame(function(){ toTop.classList.add('show'); });
+        });
+      } else {
+        toTop.classList.add('show');
+      }
+    } else if (!toTop.hidden && toTop.classList.contains('show')) {
+      toTop.classList.remove('show');
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce) {
+        toTop.hidden = true;
+      } else {
+        hideTimer = setTimeout(function(){ toTop.hidden = true; hideTimer = null; }, 260);
+      }
+    }
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+  toTop.addEventListener('click', function(){
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({top:0, behavior: reduce ? 'auto' : 'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
